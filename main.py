@@ -1,36 +1,34 @@
 
-
 tasks = []
 
-print("=" * 30)
-print(" MY TO-DO App")
-print("=" * 30)
+while True:
+    print("\n" + "=" * 30)
+    print("      MY TO-DO APP")
+    print("=" * 30)
 
-print("1 . Add task")
-print("2 . view task")
-print("3 . exit")
+    print("1. Add Task")
+    print("2. View Tasks")
+    print("3. Exit")
 
-choice = input("enter your choice: ")
+    choice = input("Enter your choice: ")
 
+    if choice == "1":
+        task = input("Enter your task: ")
+        tasks.append(task)
+        print("✅ Task added successfully!")
 
-if choice == "1":
-    task = input("Enter your task: ")
-    tasks.append(task)
-    print("Task added successfully!")
+    elif choice == "2":
+        print("\nYour Tasks:")
 
-elif choice == "2":
-    print("Your Tasks:")
+        if len(tasks) == 0:
+            print("No tasks found.")
+        else:
+            for task in tasks:
+                print("-", task)
 
-    if len(tasks) == 0:
-        print("No tasks found.")
+    elif choice == "3":
+        print("Goodbye!")
+        break
+
     else:
-        for task in tasks:
-            print(task)
-
-
-elif choice == "3":
- print("goodbye!")
-
-else:
- print("invalid choice.")
-
+        print("Invalid choice!")
